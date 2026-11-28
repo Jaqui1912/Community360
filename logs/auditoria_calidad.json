@@ -1,0 +1,50 @@
+{
+  "antes": {
+    "usuarios": {
+      "registros": 1068,
+      "id_duplicados": 0,
+      "alias_duplicados": 0,
+      "sin_consentimiento": 171,
+      "vacios_por_columna": {
+        "latitud": 275,
+        "longitud": 275
+      }
+    },
+    "interacciones": {
+      "registros": 1000,
+      "id_duplicados": 0,
+      "huerfanas": 793,
+      "longitud_texto_inconsistente": 144,
+      "vacios_por_columna": {
+        "texto": 144,
+        "pais": 173,
+        "estado": 173,
+        "ciudad": 173,
+        "etiquetas": 231
+      }
+    }
+  },
+  "despues": {
+    "usuarios_aceptados": 1068,
+    "usuarios_sin_consentimiento": 171,
+    "usuarios_sin_consentimiento_con_ubicacion": 0,
+    "usuarios_transformaciones": {
+      "fechas_convertidas": 1068,
+      "booleanos_convertidos": 1068,
+      "categorias_homologadas": 0,
+      "ubicacion_eliminada_sin_consentimiento": 171,
+      "coordenadas_incompletas_omitidas": 0
+    },
+    "interacciones_aceptadas": 1000,
+    "interacciones_con_pais_estado_ciudad": 0,
+    "interacciones_usuario_registrado": 207,
+    "interacciones_sin_usuario": 793,
+    "interacciones_transformaciones": {
+      "longitud_texto_corregida": 144,
+      "ubicacion_eliminada": 827,
+      "etiquetas_separadas": 769,
+      "etiquetas_duplicadas_internas_eliminadas": 0,
+      "categorias_homologadas": 0
+    }
+  }
+}

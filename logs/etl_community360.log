@@ -1,0 +1,274 @@
+2026-11-23 03:35:04,608 [INFO] === INICIANDO ETL COMMUNITY 360 ===
+2026-11-23 03:35:05,847 [INFO] 
+--- AUDITORÍA PREVIA ---
+2026-11-23 03:35:05,847 [INFO] {
+  "usuarios": {
+    "registros": 1068,
+    "id_duplicados": 0,
+    "alias_duplicados": 0,
+    "sin_consentimiento": 171,
+    "vacios_por_columna": {
+      "latitud": 275,
+      "longitud": 275
+    }
+  },
+  "interacciones": {
+    "registros": 1000,
+    "id_duplicados": 0,
+    "huerfanas": 793,
+    "longitud_texto_inconsistente": 144,
+    "vacios_por_columna": {
+      "texto": 144,
+      "pais": 173,
+      "estado": 173,
+      "ciudad": 173,
+      "etiquetas": 231
+    }
+  }
+}
+2026-11-23 03:35:05,848 [INFO] 
+--- BITÁCORA ---
+2026-11-23 03:35:05,848 [INFO] Usuarios: {
+  "_id": "etl_20261123_093504_609182_usuarios",
+  "fecha_ejecucion": "2026-11-23T09:35:04Z",
+  "archivo_origen": "comunidad_virtual_usuarios.csv",
+  "recibidos": 1068,
+  "aceptados": 1068,
+  "transformados": 1068,
+  "rechazados": 0,
+  "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+  "ubicacion_eliminada": 171
+}
+2026-11-23 03:35:05,848 [INFO] Interacciones: {
+  "_id": "etl_20261123_093504_609182_interacciones",
+  "fecha_ejecucion": "2026-11-23T09:35:04Z",
+  "archivo_origen": "comunidad_virtual_1000_interacciones.csv",
+  "recibidos": 1000,
+  "aceptados": 1000,
+  "transformados": 973,
+  "marcados_sin_usuario": 793,
+  "rechazados": 0,
+  "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+  "ubicacion_eliminada": 827
+}
+2026-11-23 03:35:05,848 [INFO] 
+--- AUDITORÍA POSTERIOR ---
+2026-11-23 03:35:05,848 [INFO] {
+  "usuarios_aceptados": 1068,
+  "usuarios_sin_consentimiento": 171,
+  "usuarios_sin_consentimiento_con_ubicacion": 0,
+  "usuarios_transformaciones": {
+    "fechas_convertidas": 1068,
+    "booleanos_convertidos": 1068,
+    "categorias_homologadas": 0,
+    "ubicacion_eliminada_sin_consentimiento": 171,
+    "coordenadas_incompletas_omitidas": 0
+  },
+  "interacciones_aceptadas": 1000,
+  "interacciones_con_pais_estado_ciudad": 0,
+  "interacciones_usuario_registrado": 207,
+  "interacciones_sin_usuario": 793,
+  "interacciones_transformaciones": {
+    "longitud_texto_corregida": 144,
+    "ubicacion_eliminada": 827,
+    "etiquetas_separadas": 769,
+    "etiquetas_duplicadas_internas_eliminadas": 0,
+    "categorias_homologadas": 0
+  }
+}
+2026-11-23 03:35:05,848 [INFO] 
+Datasets depurados: data/clean/
+2026-11-23 03:35:05,848 [INFO] Cuarentena y auditoría de huérfanas: data/quarantine/
+2026-11-23 03:35:05,849 [INFO] Bitácoras y logs: logs/
+2026-11-23 03:35:05,849 [INFO] 
+(Carga a la nube omitida: --sin-carga)
+2026-11-23 03:42:30,695 [INFO] === INICIANDO ETL COMMUNITY 360 ===
+2026-11-23 03:42:31,860 [INFO] 
+--- AUDITORÍA PREVIA ---
+2026-11-23 03:42:31,861 [INFO] {
+  "usuarios": {
+    "registros": 1068,
+    "id_duplicados": 0,
+    "alias_duplicados": 0,
+    "sin_consentimiento": 171,
+    "vacios_por_columna": {
+      "latitud": 275,
+      "longitud": 275
+    }
+  },
+  "interacciones": {
+    "registros": 1000,
+    "id_duplicados": 0,
+    "huerfanas": 793,
+    "longitud_texto_inconsistente": 144,
+    "vacios_por_columna": {
+      "texto": 144,
+      "pais": 173,
+      "estado": 173,
+      "ciudad": 173,
+      "etiquetas": 231
+    }
+  }
+}
+2026-11-23 03:42:31,861 [INFO] 
+--- BITÁCORA ---
+2026-11-23 03:42:31,862 [INFO] Usuarios: {
+  "_id": "etl_20261123_094230_696122_usuarios",
+  "fecha_ejecucion": "2026-11-23T09:42:30Z",
+  "archivo_origen": "comunidad_virtual_usuarios.csv",
+  "recibidos": 1068,
+  "aceptados": 1068,
+  "transformados": 1068,
+  "rechazados": 0,
+  "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+  "ubicacion_eliminada": 171
+}
+2026-11-23 03:42:31,862 [INFO] Interacciones: {
+  "_id": "etl_20261123_094230_696122_interacciones",
+  "fecha_ejecucion": "2026-11-23T09:42:30Z",
+  "archivo_origen": "comunidad_virtual_1000_interacciones.csv",
+  "recibidos": 1000,
+  "aceptados": 1000,
+  "transformados": 973,
+  "marcados_sin_usuario": 793,
+  "rechazados": 0,
+  "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+  "ubicacion_eliminada": 827
+}
+2026-11-23 03:42:31,863 [INFO] 
+--- AUDITORÍA POSTERIOR ---
+2026-11-23 03:42:31,863 [INFO] {
+  "usuarios_aceptados": 1068,
+  "usuarios_sin_consentimiento": 171,
+  "usuarios_sin_consentimiento_con_ubicacion": 0,
+  "usuarios_transformaciones": {
+    "fechas_convertidas": 1068,
+    "booleanos_convertidos": 1068,
+    "categorias_homologadas": 0,
+    "ubicacion_eliminada_sin_consentimiento": 171,
+    "coordenadas_incompletas_omitidas": 0
+  },
+  "interacciones_aceptadas": 1000,
+  "interacciones_con_pais_estado_ciudad": 0,
+  "interacciones_usuario_registrado": 207,
+  "interacciones_sin_usuario": 793,
+  "interacciones_transformaciones": {
+    "longitud_texto_corregida": 144,
+    "ubicacion_eliminada": 827,
+    "etiquetas_separadas": 769,
+    "etiquetas_duplicadas_internas_eliminadas": 0,
+    "categorias_homologadas": 0
+  }
+}
+2026-11-23 03:42:31,863 [INFO] 
+Datasets depurados: data/clean/
+2026-11-23 03:42:31,864 [INFO] Cuarentena y auditoría de huérfanas: data/quarantine/
+2026-11-23 03:42:31,864 [INFO] Bitácoras y logs: logs/
+2026-11-23 03:42:33,181 [INFO] 
+Conectando a Astra DB...
+2026-11-23 03:43:43,346 [INFO]   -> usuarios: 1068 documentos cargados
+2026-11-23 03:43:43,842 [INFO]   -> interacciones: 1000 documentos cargados
+2026-11-23 03:43:44,097 [INFO]   -> bitacora_etl: 2 registros guardados
+2026-11-23 03:43:49,379 [INFO] 
+--- VERIFICACIÓN EN LA NUBE ---
+2026-11-23 03:43:49,379 [INFO] usuarios cargados: 1068 (esperados 1068)
+2026-11-23 03:43:49,379 [INFO] interacciones cargadas: 1000 (esperadas 1000)
+2026-11-23 03:43:49,380 [INFO] usuarios sin consentimiento que conservan ubicación: 0 (debe ser 0)
+2026-11-23 03:43:49,380 [INFO] interacciones que conservan país/estado/ciudad: 0 (debe ser 0)
+2026-11-23 03:43:49,380 [INFO] fechas nativas ($date) verificadas: False
+2026-11-23 03:55:33,621 [INFO] === INICIANDO ETL COMMUNITY 360 ===
+2026-11-23 03:55:34,737 [INFO] 
+--- AUDITORÍA PREVIA ---
+2026-11-23 03:55:34,738 [INFO] {
+  "usuarios": {
+    "registros": 1068,
+    "id_duplicados": 0,
+    "alias_duplicados": 0,
+    "sin_consentimiento": 171,
+    "vacios_por_columna": {
+      "latitud": 275,
+      "longitud": 275
+    }
+  },
+  "interacciones": {
+    "registros": 1000,
+    "id_duplicados": 0,
+    "huerfanas": 793,
+    "longitud_texto_inconsistente": 144,
+    "vacios_por_columna": {
+      "texto": 144,
+      "pais": 173,
+      "estado": 173,
+      "ciudad": 173,
+      "etiquetas": 231
+    }
+  }
+}
+2026-11-23 03:55:34,738 [INFO] 
+--- BITÁCORA ---
+2026-11-23 03:55:34,739 [INFO] Usuarios: {
+  "_id": "etl_20261123_095533_622290_usuarios",
+  "fecha_ejecucion": "2026-11-23T09:55:33Z",
+  "archivo_origen": "comunidad_virtual_usuarios.csv",
+  "recibidos": 1068,
+  "aceptados": 1068,
+  "transformados": 1068,
+  "rechazados": 0,
+  "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+  "ubicacion_eliminada": 171
+}
+2026-11-23 03:55:34,739 [INFO] Interacciones: {
+  "_id": "etl_20261123_095533_622290_interacciones",
+  "fecha_ejecucion": "2026-11-23T09:55:33Z",
+  "archivo_origen": "comunidad_virtual_1000_interacciones.csv",
+  "recibidos": 1000,
+  "aceptados": 1000,
+  "transformados": 973,
+  "marcados_sin_usuario": 793,
+  "rechazados": 0,
+  "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+  "ubicacion_eliminada": 827
+}
+2026-11-23 03:55:34,739 [INFO] 
+--- AUDITORÍA POSTERIOR ---
+2026-11-23 03:55:34,740 [INFO] {
+  "usuarios_aceptados": 1068,
+  "usuarios_sin_consentimiento": 171,
+  "usuarios_sin_consentimiento_con_ubicacion": 0,
+  "usuarios_transformaciones": {
+    "fechas_convertidas": 1068,
+    "booleanos_convertidos": 1068,
+    "categorias_homologadas": 0,
+    "ubicacion_eliminada_sin_consentimiento": 171,
+    "coordenadas_incompletas_omitidas": 0
+  },
+  "interacciones_aceptadas": 1000,
+  "interacciones_con_pais_estado_ciudad": 0,
+  "interacciones_usuario_registrado": 207,
+  "interacciones_sin_usuario": 793,
+  "interacciones_transformaciones": {
+    "longitud_texto_corregida": 144,
+    "ubicacion_eliminada": 827,
+    "etiquetas_separadas": 769,
+    "etiquetas_duplicadas_internas_eliminadas": 0,
+    "categorias_homologadas": 0
+  }
+}
+2026-11-23 03:55:34,740 [INFO] 
+Datasets depurados: data/clean/
+2026-11-23 03:55:34,741 [INFO] Cuarentena y auditoría de huérfanas: data/quarantine/
+2026-11-23 03:55:34,741 [INFO] Bitácoras y logs: logs/
+2026-11-23 03:55:35,827 [INFO] 
+Conectando a Astra DB...
+2026-11-23 03:55:38,745 [INFO]   -> usuarios: 1068 documentos cargados
+2026-11-23 03:55:39,224 [INFO]   -> interacciones: 1000 documentos cargados
+2026-11-23 03:55:39,483 [INFO]   -> bitacora_etl: 2 registros guardados
+2026-11-23 03:55:44,550 [INFO] 
+--- VERIFICACIÓN EN LA NUBE ---
+2026-11-23 03:55:44,550 [INFO] usuarios cargados: 1068 (esperados 1068)
+2026-11-23 03:55:44,551 [INFO] interacciones cargadas: 1000 (esperadas 1000)
+2026-11-23 03:55:44,551 [INFO] usuarios sin consentimiento que conservan ubicación: 0 (debe ser 0)
+2026-11-23 03:55:44,551 [INFO] interacciones que conservan país/estado/ciudad: 0 (debe ser 0)
+2026-11-23 03:55:44,552 [INFO] fechas nativas ($date) verificadas: True
+2026-11-23 03:55:44,584 [INFO] 
+=== ETL COMPLETADO CON ÉXITO ===

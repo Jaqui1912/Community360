@@ -1,0 +1,28 @@
+# Variables de entorno y credenciales (NUNCA subir al repositorio)
+.env
+.env.local
+.env.*.local
+
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+
+# Cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Archivos de sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Descomenta las siguientes líneas si no deseas versionar datos o logs generados
+# data/raw/*.csv
+# data/clean/*.csv
+# data/quarantine/*.csv
+# logs/*.log
+# logs/*.json

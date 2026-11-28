@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "etl_20261123_095533_622290_usuarios",
+    "fecha_ejecucion": "2026-11-23T09:55:33Z",
+    "archivo_origen": "comunidad_virtual_usuarios.csv",
+    "recibidos": 1068,
+    "aceptados": 1068,
+    "transformados": 1068,
+    "rechazados": 0,
+    "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+    "ubicacion_eliminada": 171
+  },
+  {
+    "_id": "etl_20261123_095533_622290_interacciones",
+    "fecha_ejecucion": "2026-11-23T09:55:33Z",
+    "archivo_origen": "comunidad_virtual_1000_interacciones.csv",
+    "recibidos": 1000,
+    "aceptados": 1000,
+    "transformados": 973,
+    "marcados_sin_usuario": 793,
+    "rechazados": 0,
+    "archivo_rechazados": "data/quarantine/registros_rechazados.csv",
+    "ubicacion_eliminada": 827
+  }
+]

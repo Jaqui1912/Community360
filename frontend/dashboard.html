@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Analítico | Community 360</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">360</div>
+      <div>
+        <h1>Community 360</h1>
+      </div>
+    </div>
+
+    <div class="user-controls">
+      <div class="user-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <strong id="nav-username">Cargando...</strong>
+        <span id="nav-role" class="role-badge">admin</span>
+      </div>
+      <button type="button" id="logout-btn" class="btn btn-danger">
+        Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <nav class="nav-bar" aria-label="Secciones del dashboard">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tiempo-real" role="tab" aria-selected="true">
+          Tiempo Real
+        </button>
+        <button type="button" class="tab-btn" data-tab="historico" role="tab" aria-selected="false">
+          Histórico de Usuarios y Mapa
+        </button>
+      </div>
+    </nav>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN A: INDICADORES DINÁMICOS MEDIANTE WEBSOCKETS      -->
+    <!-- ========================================================= -->
+    <section id="tab-tiempo-real" class="view-section active" aria-label="Indicadores dinámicos en tiempo real">
+      <div class="section-heading">
+        <div>
+          <h2>Indicadores Dinámicos de Interacciones</h2>
+        </div>
+        <span class="pill-tag pill-live">En vivo · WS</span>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card" id="card-total-inter">
+          <div class="card-label">Total interacciones</div>
+          <div class="card-value" id="kpi-total-inter">—</div>
+          <div class="card-meta" id="kpi-huerfanas">Registradas: — · Huérfanas: —</div>
+        </article>
+
+        <article class="card" id="card-sentimiento">
+          <div class="card-label">Sentimiento promedio</div>
+          <div class="card-value" id="kpi-sentimiento">—</div>
+          <div class="card-meta" id="kpi-polaridad">Positivas: — · Negativas: —</div>
+        </article>
+
+        <article class="card" id="card-reacciones">
+          <div class="card-label">Reacciones acumuladas</div>
+          <div class="card-value" id="kpi-reacciones">—</div>
+          <div class="card-meta" id="kpi-reacciones-prom">Promedio por interacción: —</div>
+        </article>
+
+        <article class="card" id="card-usuarios-mini">
+          <div class="card-label">Padrón de usuarios (REST)</div>
+          <div class="card-value" id="kpi-usuarios-mini">—</div>
+          <div class="card-meta" id="kpi-riesgo-mini">En riesgo: — · Sin consentimiento: —</div>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Participación por Canal</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-inter-canal"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Polaridad del Sentimiento</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-inter-polaridad"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Temas de Mayor Interés y Sentimiento</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-inter-tema"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Tipos de Interacción</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-inter-tipo"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Frecuencia de Etiquetas Multivaluadas</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-inter-etiquetas"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Distribución por Dispositivo</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-inter-dispositivo"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card span-2">
+          <div class="chart-header">
+            <div>
+              <h3>Mapa de Calor: Canal × Tema</h3>
+            </div>
+          </div>
+          <div id="heatmap-canal-tema" class="heatmap-scroll"></div>
+        </article>
+
+        <article class="chart-card span-2">
+          <div class="chart-header">
+            <div>
+              <h3>Mapa de Calor Temporal: Día de la semana × Hora (UTC)</h3>
+            </div>
+          </div>
+          <div id="heatmap-dia-hora" class="heatmap-scroll"></div>
+        </article>
+      </div>
+
+      <!-- Tabla detallada de Interacciones con filtros (REST + WebSocket) -->
+      <article class="chart-card table-section">
+        <div class="chart-header">
+          <div>
+            <h3>Detalle de Interacciones</h3>
+          </div>
+          <span class="table-count" id="inter-table-count">Cargando...</span>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Filtros de interacciones">
+          <div class="filter-field">
+            <label for="f-i-canal">Canal</label>
+            <select id="f-i-canal" class="filter-control">
+              <option value="">Todos</option>
+              <option value="Telegram">Telegram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Twitter/X">Twitter/X</option>
+              <option value="Discord">Discord</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-i-tema">Tema</label>
+            <select id="f-i-tema" class="filter-control">
+              <option value="">Todos</option>
+              <option value="arte_comisiones">Arte y comisiones</option>
+              <option value="reglas_moderacion">Reglas y moderación</option>
+              <option value="eventos_convenciones">Eventos y convenciones</option>
+              <option value="videojuegos">Videojuegos</option>
+              <option value="memes_humor">Memes y humor</option>
+              <option value="fursuits">Fursuits</option>
+              <option value="seguridad_privacidad">Seguridad y privacidad</option>
+              <option value="musica">Música</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-i-etiqueta">Etiqueta</label>
+            <select id="f-i-etiqueta" class="filter-control">
+              <option value="">Todas</option>
+              <option value="arte">Arte</option>
+              <option value="aviso">Aviso</option>
+              <option value="evento">Evento</option>
+              <option value="humor">Humor</option>
+              <option value="juegos">Juegos</option>
+              <option value="musica">Música</option>
+              <option value="reglas">Reglas</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-i-registrado">Cuenta</label>
+            <select id="f-i-registrado" class="filter-control">
+              <option value="">Todas</option>
+              <option value="true">Registrados</option>
+              <option value="false">Huérfanas</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-i-desde">Desde</label>
+            <input type="date" id="f-i-desde" class="filter-control" />
+          </div>
+          <div class="filter-field">
+            <label for="f-i-hasta">Hasta</label>
+            <input type="date" id="f-i-hasta" class="filter-control" />
+          </div>
+          <div class="filter-field">
+            <label for="f-i-usuario">ID (Usuario o Inter.)</label>
+            <input type="text" id="f-i-usuario" class="filter-control" placeholder="U000001 o I0010002" />
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="f-i-limpiar" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Canal</th>
+                <th>Tipo</th>
+                <th>Tema</th>
+                <th>Texto</th>
+                <th>Sentimiento</th>
+                <th>Reacciones</th>
+                <th>Etiquetas</th>
+                <th>Dispositivo</th>
+              </tr>
+            </thead>
+            <tbody id="inter-tbody">
+              <tr><td colspan="11">Cargando interacciones...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <span class="pagination-info" id="inter-page-info">—</span>
+          <div class="pagination-btns">
+            <button type="button" id="inter-prev" class="btn btn-secondary" disabled>Anterior</button>
+            <button type="button" id="inter-next" class="btn btn-secondary" disabled>Siguiente</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="charts-grid">
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Bitácora Logs</h3>
+            </div>
+          </div>
+          <ul id="event-feed" class="event-feed" aria-live="polite">
+            <li class="event-item system">
+              <div class="event-head">
+                <span>Esperando eventos...</span>
+                <span class="event-time">—</span>
+              </div>
+              <div class="event-detail">Envía un POST, PUT o DELETE en Postman para ver la actualización reactiva.</div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Últimas Interacciones Registradas</h3>
+            </div>
+          </div>
+          <ul id="recent-list" class="event-feed"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN B: VISUALIZACIONES HISTÓRICAS MEDIANTE API REST   -->
+    <!-- ========================================================= -->
+    <section id="tab-historico" class="view-section" aria-label="Visualizaciones históricas mediante REST">
+      <div class="section-heading">
+        <div>
+          <h2>Visualizaciones Históricas del Padrón de Usuarios</h2>
+        </div>
+
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-label">Total de miembros</div>
+          <div class="card-value" id="kpi-u-total">—</div>
+          <div class="card-meta" id="kpi-u-artistas">Artistas: —</div>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Usuarios en riesgo de abandono</div>
+          <div class="card-value" id="kpi-u-riesgo">—</div>
+          <div class="card-meta" id="kpi-u-activos">Activos: — · Inactivos: —</div>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Consentimiento geográfico</div>
+          <div class="card-value" id="kpi-u-consentimiento">—</div>
+          <div class="card-meta" id="kpi-u-sin-consent">Excluidos del mapa: —</div>
+        </article>
+
+        <article class="card">
+          <div class="card-label">Sentimiento histórico promedio</div>
+          <div class="card-value" id="kpi-u-sentimiento">—</div>
+          <div class="card-meta" id="kpi-u-eventos">Eventos asistidos: — · Comisiones: —</div>
+        </article>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Estatus de Participación</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-u-estatus"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Plataforma Principal de los Miembros</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-u-plataforma"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Intereses Principales de la Comunidad</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap tall">
+            <canvas id="chart-u-interes"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h3>Distribución por Rango de Edad</h3>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap tall">
+            <canvas id="chart-u-edad"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card span-2">
+          <div class="chart-header">
+            <div>
+              <h3>Mapa Geográfico de la Comunidad</h3>
+            </div>
+            <div class="map-filters" role="group" aria-label="Filtros del mapa geográfico">
+              <button type="button" class="filter-chip active" data-map-filter="todos"
+                id="filter-map-todos">Todos</button>
+              <button type="button" class="filter-chip" data-map-filter="eventos" id="filter-map-eventos">Con eventos
+                presenciales</button>
+              <button type="button" class="filter-chip" data-map-filter="artistas"
+                id="filter-map-artistas">Artistas</button>
+              <button type="button" class="filter-chip" data-map-filter="comisiones"
+                id="filter-map-comisiones">Compradores de comisiones</button>
+            </div>
+          </div>
+          <div id="users-map" aria-label="Mapa geográfico de usuarios con consentimiento"></div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#7c3aed;"></span>Asistente frecuente
+              (3+ eventos)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span>Asistente ocasional
+              (1–2 eventos)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>Solo virtual (0
+              eventos)</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tabla detallada de Usuarios con filtros (REST + Privacidad) -->
+      <article class="chart-card table-section">
+        <div class="chart-header">
+          <div>
+            <h3>Directorio de Usuarios</h3>
+          </div>
+          <span class="table-count" id="users-table-count">Cargando...</span>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Filtros de usuarios">
+          <div class="filter-field">
+            <label for="f-u-estatus">Estatus</label>
+            <select id="f-u-estatus" class="filter-control">
+              <option value="">Todos</option>
+              <option value="activo">Activo</option>
+              <option value="en_riesgo">En riesgo</option>
+              <option value="inactivo">Inactivo</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-u-plataforma">Plataforma</label>
+            <select id="f-u-plataforma" class="filter-control">
+              <option value="">Todas</option>
+              <option value="Telegram">Telegram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Twitter/X">Twitter/X</option>
+              <option value="Discord">Discord</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-u-interes">Interés principal</label>
+            <select id="f-u-interes" class="filter-control">
+              <option value="">Todos</option>
+              <option value="Arte digital">Arte digital</option>
+              <option value="Arte tradicional">Arte tradicional</option>
+              <option value="Cómics">Cómics</option>
+              <option value="Convenciones">Convenciones</option>
+              <option value="Cosplay">Cosplay</option>
+              <option value="Escritura/Historias">Escritura/Historias</option>
+              <option value="Fursuit">Fursuit</option>
+              <option value="Música">Música</option>
+              <option value="Streaming/Contenido">Streaming/Contenido</option>
+              <option value="Videojuegos">Videojuegos</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-u-artista">Perfil</label>
+            <select id="f-u-artista" class="filter-control">
+              <option value="">Todos</option>
+              <option value="true">Artistas</option>
+              <option value="false">Miembros</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-u-consentimiento">Consentimiento</label>
+            <select id="f-u-consentimiento" class="filter-control">
+              <option value="">Todos</option>
+              <option value="si">Con consentimiento (Sí)</option>
+              <option value="no">Sin consentimiento (No)</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" id="f-u-limpiar" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Alias</th>
+                <th>Estatus</th>
+                <th>Perfil</th>
+                <th>Plataforma</th>
+                <th>Interés</th>
+                <th>Especie</th>
+                <th>Edad</th>
+                <th>Actividad (Msjs/Reacc · Ev/Com)</th>
+                <th>Sentimiento</th>
+                <th>Última actividad</th>
+                <th>Ubicación</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <tr><td colspan="12">Cargando usuarios...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pagination-bar">
+          <span class="pagination-info" id="users-page-info">—</span>
+          <div class="pagination-btns">
+            <button type="button" id="users-prev" class="btn btn-secondary" disabled>Anterior</button>
+            <button type="button" id="users-next" class="btn btn-secondary" disabled>Siguiente</button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/dashboard.js?v=6"></script>
+</body>
+
+</html>
